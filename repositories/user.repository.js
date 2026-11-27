@@ -5,3 +5,9 @@ async function insertUser(username, password) {
         data: { username, password }
     })
 }
+
+async function getUserByUsername(username) {
+    return await prisma.user.findFirst({
+        where: { username: { equals: username } }
+    })
+}
