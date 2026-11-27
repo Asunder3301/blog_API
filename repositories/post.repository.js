@@ -27,8 +27,19 @@ async function getPostById(postId) {
     })
 }
 
+async function updatePostById(title, content, postId) {
+    return await prisma.post.update({
+        where: { id: postId },
+        data: {
+            title: title,
+            content: content
+        }
+    });
+}
+
 export default {
     insertPost,
     getAllPost,
-    getPostById
+    getPostById,
+    updatePostById
 }
