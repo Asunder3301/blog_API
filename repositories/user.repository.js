@@ -11,3 +11,15 @@ async function getUserByUsername(username) {
         where: { username: { equals: username } }
     })
 }
+
+async function getUserById(id) {
+    return await prisma.user.findFirst({
+        where: { id: { equals: id } }
+    })
+}
+
+export default {
+    insertUser,
+    getUserByUsername,
+    getUserById
+}
