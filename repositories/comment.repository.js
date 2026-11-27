@@ -10,6 +10,16 @@ async function insertComment(content, authorId, postId) {
     });
 }
 
+async function updateCommentById(content, commentId) {
+    return await prisma.comment.update({
+        where: { id: commentId },
+        data: {
+            content: content
+        }
+    });
+}
+
 export default {
-    insertComment
+    insertComment,
+    updateCommentById
 }
