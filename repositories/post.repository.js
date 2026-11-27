@@ -10,6 +10,17 @@ async function insertPost(title, content, authorId) {
     });
 }
 
+async function getAllPost(authorId) {
+    return await prisma.post.findMany({
+        where: { authorId: { equals: authorId } },
+        select: {
+            title: true,
+            date: true
+        }
+    });;
+}
+
 export default {
-    insertPost
+    insertPost,
+    getAllPost
 }
