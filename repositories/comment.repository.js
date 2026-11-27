@@ -19,7 +19,14 @@ async function updateCommentById(content, commentId) {
     });
 }
 
+async function deleteCommentById(commentId) {
+    return await prisma.comment.delete({
+        where: { id: { equals: commentId } }
+    });
+}
+
 export default {
     insertComment,
-    updateCommentById
+    updateCommentById,
+    deleteCommentById
 }
