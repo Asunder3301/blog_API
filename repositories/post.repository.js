@@ -20,7 +20,15 @@ async function getAllPost(authorId) {
     });;
 }
 
+async function getPostById(postId) {
+    return await prisma.post.findFirst({
+        where: { id: { equals: postId } },
+        include: { comments: true }
+    })
+}
+
 export default {
     insertPost,
-    getAllPost
+    getAllPost,
+    getPostById
 }
