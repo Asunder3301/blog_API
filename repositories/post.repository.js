@@ -37,9 +37,22 @@ async function updatePostById(title, content, postId) {
     });
 }
 
+async function deletePostById(postId) {
+    const deletedComments = prisma.comment.deleteMany({
+        where: { postId: postId }
+    });
+
+    const deletedPost = prisma.post.delete({
+        where: { id: postId }
+    });
+
+    return await prisma.$transaction([deletedComments, deletedPost]);
+}
+
 export default {
     insertPost,
     getAllPost,
     getPostById,
-    updatePostById
+    updatePostById,
+    deletePostById
 }
