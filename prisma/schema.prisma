@@ -11,3 +11,32 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+model User {
+  username String @unique
+  password String
+  author Boolean @default(false)
+  posts Post[] // Post made by an author
+  comments Comment[] // Comments made by a user
+  id String @id @default(uuid()) @db.Uuid
+}
+
+model Post {
+  title String
+  content String
+  date DateTime @default(now())
+  comments Comment[] // Comments made under a post
+  id Int @id @default(autoincrement())
+  author User @relation(fields: [authorId], references: [id]) // Author of a post
+  authorId String @db.Uuid
+}
+
+model Comment {
+  content String
+  date DateTime @default(now())
+  id Int @id @default(autoincrement())
+  author User @relation(fields: [authorId], references: [id]) // Author of a comment
+  authorId String @db.Uuid
+  post Post @relation(fields: [postId], references: [id]) // Post the comment was made under
+  postId Int
+}
