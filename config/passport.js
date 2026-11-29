@@ -1,6 +1,8 @@
 import "dotenv/config";
 import passport from "passport";
 import LocalStrategy from "passport-local";
+import JwtStrategy from "passport-jwt";
+import { ExtractJwt } from "passport-jwt";
 import bcrypt from "bcryptjs";
 import User from "./repositories/user.repository.js";
 
@@ -16,6 +18,19 @@ passport.use(
             return done(null, user);
         } catch (err) {
             return done(err);
+        }
+    })
+)
+
+passport.use(
+    new JwtStrategy({
+        jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
+        secretOrKey: process.env["JWT_SECRET"]
+    }, function(jwtToken, done) {
+        User.getUserById(jwtToken.sub), function(err, user) {
+            if (err) return done(err, false);
+            if (user) return done(null, user);
+            return done(null, false);
         }
     })
 )
