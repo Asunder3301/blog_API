@@ -89,3 +89,27 @@ const updatePost = [
         }
     }
 ]
+const deletePost = async (req, res, next) => {
+    try {
+        const user = req.user ? req.user[0] : null;
+        if (!user || user.author === false) return res.status(403).json({ errors: ["Must be an author."] });
+
+        const { postid } = req.params;
+        if (!postid) return res.status(400).json({ errors: ["Invalid request."] });
+
+        const response = await req.context.repos.post.deletePostById(postid);
+        if (response.code) return res.status(500).json({ errors: [`Database Error: ${response.code}`] });
+
+        res.redirect("/");
+    } catch (err) {
+        return next(err);
+    }
+} 
+
+export default {
+    allPostsGet,
+    postGet,
+    uploadPost,
+    updatePost,
+    deletePost
+}
