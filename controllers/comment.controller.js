@@ -70,3 +70,26 @@ const updateComment = [
         }
     }
 ]
+
+const deleteComment = async (req, res, next) => {
+    try {
+        const user = req.user ? req.user[0] : null;
+        if (!user || user.author === false) return res.status(403).json({ errors: ["Must be an author."] });
+
+        const { commentId } = req.params;
+        if (!commentId) return res.status(400).json({ errors: ["Invalid request."] });
+
+        const response = await req.context.repos.comment.deleteCommentById(commentId);
+        if (response.code) return res.status(500).json({ errors: [`Database Error: ${response.code}`] });
+
+        res.redirect("/");
+    } catch (err) {
+        next(err);
+    }
+}
+
+export default {
+    commentPost,
+    updateComment,
+    deleteComment
+}
