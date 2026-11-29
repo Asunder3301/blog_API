@@ -1,0 +1,38 @@
+import { body, validationResult, matchedData } from "express-validator";
+
+const emptyErr = "is required.";
+const alphaErr = "must only contain letters.";
+const lengthErr = "can not be longer than.";
+
+const validateUpload = [
+    body("content").trim()
+        .notEmpty().withMessage(`Message ${emptyErr}`)
+        .isLength({ max: 255 }).withMessage(`Message ${lengthErr} 255 characters`)
+]
+
+const commentPost = [
+    validateUpload,
+    async (req, res, next) => {
+        try {
+            const user = req.user ? req.user[0] : null;
+            if (!user) return res.status(403).json({ errors: ["Must be logged in."] });
+
+            const errors = validationResult(req);
+            if (!errors.isEmpty()) {
+                return res.status(400).json({ errors: errors.array });
+            }
+
+            const { postId } = req.params;
+            if (!postId) return res.status(400).json({ errors: ["Invalid request."] });
+
+            const { content } = matchedData(req);
+
+            const response = await req.context.repos.post.insertComment(content, user.id, postId);
+            if (response.code) return res.status(500).json({ errors: [`Database Error: ${response.code}`] });
+
+            res.redirect("/");
+        } catch (err) {
+            return next(err);
+        }
+    }
+]
