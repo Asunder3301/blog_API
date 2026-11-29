@@ -1,5 +1,6 @@
 import "dotenv/config";
 import express from "express";
+import passport from "passport";
 import path, { dirname } from "node:path"
 import { fileURLToPath } from "node:url"
 import routes from "./routes";
@@ -11,6 +12,8 @@ const app = express();
 const PORT = process.env["EXPRESS_PORT"];
 
 app.use(passport.initialize());
+
+import "./config/passport.js";
 
 app.use(express.urlencoded({ extended: true }));
 
