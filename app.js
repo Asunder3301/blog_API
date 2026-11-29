@@ -4,6 +4,7 @@ import passport from "passport";
 import path, { dirname } from "node:path"
 import { fileURLToPath } from "node:url"
 import routes from "./routes";
+import repos from "./repositories";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -14,6 +15,12 @@ const PORT = process.env["EXPRESS_PORT"];
 app.use(passport.initialize());
 
 import "./config/passport.js";
+
+app.use((req, res, next) => {
+    req.context = {
+        repos
+    }
+});
 
 app.use(express.urlencoded({ extended: true }));
 
