@@ -14,6 +14,16 @@ const validateUpload = [
         .isLength({ max: 255 }).withMessage(`Message ${lengthErr} 255 characters`)
 ];
 
+const validateUpdate = [
+    body("title").trim()
+        .notEmpty().withMessage(`Title ${emptyErr}`)
+        .isAlpha("en-US", { ignore: " " }).withMessage(`Title ${alphaErr}`)
+        .isLength({ max: 25 }).withMessage(`Title ${lengthErr} 25 characters`),
+    body("content").trim()
+        .notEmpty().withMessage(`Message ${emptyErr}`)
+        .isLength({ max: 255 }).withMessage(`Message ${lengthErr} 255 characters`)
+]
+
 const allPostsGet = async (req, res, next) => {
     const { posts } = await req.context.repos.post.getAllPost();
     if (!posts) return res.status(500).json({ errors: ["Data not found."] });
@@ -45,6 +55,32 @@ const uploadPost = [
 
             const { title, content } = matchedData(req);
             const response = await req.context.repos.post.insertPost(title, content, user.id);
+            if (response.code) return res.status(500).json({ errors: [`Database Error: ${response.code}`] });
+
+            res.redirect("/");
+        } catch (err) {
+            return next(err);
+        }
+    }
+]
+
+const updatePost = [
+    validateUpdate,
+    async (req, res, next) => {
+        try {
+            const user = req.user ? req.user[0] : null;
+            if (!user || user.author === false) return res.status(403).json({ errors: ["Must be an author."] });
+            
+            const errors = validationResult(req);
+            if (!errors.isEmpty()) {
+                return res.status(400).json({ errors: errors.array() });
+            }
+            const { postid } = req.params;
+            if (!postid) return res.status(400).json({ errors: ["Invalid request."] });
+
+            const { title, content } = matchedData(req);
+            const response = await req.context.repos.post.updatePostById(title, content, postid);
+
             if (response.code) return res.status(500).json({ errors: [`Database Error: ${response.code}`] });
 
             res.redirect("/");
