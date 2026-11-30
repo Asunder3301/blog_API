@@ -1,6 +1,6 @@
 import express from "express";
 import passport from "passport";
-import controller from "../controllers";
+import controller from "../controllers/index.js";
 
 const router = express.Router();
 

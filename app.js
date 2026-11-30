@@ -3,8 +3,8 @@ import express from "express";
 import passport from "passport";
 import path, { dirname } from "node:path"
 import { fileURLToPath } from "node:url"
-import routes from "./routes";
-import repos from "./repositories";
+import routes from "./routes/index.js";
+import repos from "./repositories/index.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -25,7 +25,7 @@ app.use((req, res, next) => {
 app.use(express.urlencoded({ extended: true }));
 
 app.use("/api/user", routes.user);
-app.use("/api/post", routes.posr);
+app.use("/api/post", routes.post);
 app.use("/api/comment", routes.comment);
 app.use("/api", routes.auth);
 
