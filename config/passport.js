@@ -1,10 +1,12 @@
 import "dotenv/config";
 import passport from "passport";
 import LocalStrategy from "passport-local";
-import JwtStrategy from "passport-jwt";
-import { ExtractJwt } from "passport-jwt";
+import passportJWT from "passport-jwt";
 import bcrypt from "bcryptjs";
 import User from "../repositories/user.repository.js";
+
+const JwtStrategy = passportJWT.Strategy;
+const ExtractJwt = passportJWT.ExtractJwt;
 
 passport.use(
     new LocalStrategy(async (username, password, done) => {
