@@ -4,7 +4,7 @@ import LocalStrategy from "passport-local";
 import JwtStrategy from "passport-jwt";
 import { ExtractJwt } from "passport-jwt";
 import bcrypt from "bcryptjs";
-import User from "./repositories/user.repository.js";
+import User from "../repositories/user.repository.js";
 
 passport.use(
     new LocalStrategy(async (username, password, done) => {
