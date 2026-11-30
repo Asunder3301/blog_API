@@ -28,11 +28,15 @@ passport.use(
     new JwtStrategy({
         jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
         secretOrKey: process.env["JWT_SECRET"]
-    }, function(jwtToken, done) {
-        User.getUserById(jwtToken.sub), function(err, user) {
-            if (err) return done(err, false);
+    },
+    async function (jwtToken, done) {
+        try {
+            const user = await User.getUserById(jwtToken.sub);
             if (user) return done(null, user);
+            
             return done(null, false);
+        } catch (err) {
+            return done(err, false);
         }
-    })
-)
+    }
+));
