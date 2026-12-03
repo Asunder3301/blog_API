@@ -3,7 +3,6 @@ import bcrypt from "bcryptjs";
 import { body, validationResult, matchedData } from "express-validator";
 
 const emptyErr = "is required";
-const alphaErr = "must only contain letters.";
 const alphanumErr = "must only contain letters and numbers. Special characters are not allowed.";
 const lengthErr = "must be between 8 to 25 characters long.";
 const numErr = "must contain a number.";
@@ -18,12 +17,6 @@ const validateLogin = [
 ];
 
 const validateSignup = [
-    body("fname").trim()
-        .notEmpty().withMessage(`First name ${emptyErr}`)
-        .isAlpha().withMessage(`First name ${alphaErr}`),
-    body("lname").trim()
-        .notEmpty().withMessage(`First name ${emptyErr}`)
-        .isAlpha().withMessage(`First name ${alphaErr}`),
     body("username").trim()
         .notEmpty().withMessage(`Username ${emptyErr}`)
         .isAlphanumeric().withMessage(`Username ${alphanumErr}`)
