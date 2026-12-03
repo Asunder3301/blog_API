@@ -20,6 +20,7 @@ app.use((req, res, next) => {
     req.context = {
         repos
     }
+    next();
 });
 
 app.use(express.json());
