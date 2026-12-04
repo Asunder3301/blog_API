@@ -70,7 +70,7 @@ const signupPost = [
             const { username, password } = matchedData(req);
             const hashedPassword = await bcrypt.hash(password, 10);
 
-            const response = await req.context.repos.user.insertUser(username, password);
+            const response = await req.context.repos.user.insertUser(username, hashedPassword);
 
             if (response.code === "P2002") return res.status(400).json({ errors: ["Username already exist."] });
             res.redirect("/");
