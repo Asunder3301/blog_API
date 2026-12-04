@@ -14,7 +14,7 @@ passport.use(
             const user = await User.getUserByUsername(username)
             if (!user) return done(null, false, { message: "Username does not exist." });
 
-            const match = await bcrypt.compare(passport, user.password);
+            const match = await bcrypt.compare(password, user.password);
             if (!match) return done(null, false, { message: "Incorrect password" });
 
             return done(null, user);
