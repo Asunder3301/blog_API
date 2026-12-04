@@ -46,16 +46,15 @@ const loginPost = [
         }
         next();
     },
-    passport.authenticate("local", {
-        session: false,
-        successRedirect: "/",
-        failureRedirect: "/api/login"
+    (req, res, next) => {
+        passport.authenticate("local", { session: false }, (err, user, info) => {
+            if (err) return next(err);
+            if (!user) return res.status(401).json({ errors: ["User not found."] });
 
-    }, (err, user) => {
-        if (err || !user) return res.status(401).json({ errors: "User not found" });
-        const jwtToken = jwt.sign({ sub: user.id });
-        res.json({ jwtToken });
-    })
+            const JwtToken = jwt.sign({ sub: user.id }, process.env["JWT_SECRET"]);
+            return res.json({ JwtToken });
+        })(req, res, next);
+    }
 ]
 
 const signupPost = [
