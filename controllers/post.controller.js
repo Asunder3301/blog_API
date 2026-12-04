@@ -45,7 +45,7 @@ const uploadPost = [
     validateUpload,
     async (req, res, next) => {
         try {
-            const user = req.user ? req.user[0] : null;
+            const user = req.user ? req.user : null;
             if (!user || user.author === false) return res.status(403).json({ errors: ["Must be an author."] });
 
             const errors = validationResult(req);
@@ -68,7 +68,7 @@ const updatePost = [
     validateUpdate,
     async (req, res, next) => {
         try {
-            const user = req.user ? req.user[0] : null;
+            const user = req.user ? req.user : null;
             if (!user || user.author === false) return res.status(403).json({ errors: ["Must be an author."] });
             
             const errors = validationResult(req);
@@ -91,7 +91,7 @@ const updatePost = [
 ]
 const deletePost = async (req, res, next) => {
     try {
-        const user = req.user ? req.user[0] : null;
+        const user = req.user ? req.user : null;
         if (!user || user.author === false) return res.status(403).json({ errors: ["Must be an author."] });
 
         const { postid } = req.params;

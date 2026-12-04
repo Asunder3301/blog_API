@@ -20,7 +20,7 @@ const commentPost = [
     validateUpload,
     async (req, res, next) => {
         try {
-            const user = req.user ? req.user[0] : null;
+            const user = req.user ? req.user : null;
             if (!user) return res.status(403).json({ errors: ["Must be logged in."] });
 
             const errors = validationResult(req);
@@ -47,7 +47,7 @@ const updateComment = [
     validateUpload,
     async (req, res, next) => {
         try {
-            const user = req.user ? req.user[0] : null;
+            const user = req.user ? req.user : null;
             if (!user) return res.status(403).json({ errors: ["Must be logged in."] });
 
             const errors = validationResult(req);
@@ -73,7 +73,7 @@ const updateComment = [
 
 const deleteComment = async (req, res, next) => {
     try {
-        const user = req.user ? req.user[0] : null;
+        const user = req.user ? req.user : null;
         if (!user || user.author === false) return res.status(403).json({ errors: ["Must be an author."] });
 
         const { commentId } = req.params;
