@@ -1,4 +1,5 @@
 import passport from "passport";
+import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
 import { body, validationResult, matchedData } from "express-validator";
 
