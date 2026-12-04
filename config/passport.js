@@ -11,8 +11,8 @@ const ExtractJwt = passportJWT.ExtractJwt;
 passport.use(
     new LocalStrategy(async (username, password, done) => {
         try {
-            const user = await User.getUserById(username)
-            if (!user) return done(null, false, { message: "USername does not exist." });
+            const user = await User.getUserByUsername(username)
+            if (!user) return done(null, false, { message: "Username does not exist." });
 
             const match = await bcrypt.compare(passport, user.password);
             if (!match) return done(null, false, { message: "Incorrect password" });
