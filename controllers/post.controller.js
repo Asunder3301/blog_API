@@ -33,9 +33,9 @@ const allPostsGet = async (req, res, next) => {
 
 const postGet = async (req, res, next) => {
     const { postId } = req.params;
-    if (!postid) return res.status(400).json({ errors: ["Invalid request."] });
+    if (!postId) return res.status(400).json({ errors: ["Invalid request."] });
 
-    const { post } = await req.context.repos.post.getPostByid(postId);
+    const { post } = await req.context.repos.post.getPostById(postId);
     if (!post) return res.status(500).json({ errors: ["Data not found."] });
 
     return res.status(200).json({ post });
