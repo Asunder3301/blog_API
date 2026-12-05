@@ -15,7 +15,7 @@ router.post("/", passport.authenticate("jwt", { session: false }), controller.po
 router.put("/:postId", passport.authenticate("jwt", { session: false }), controller.post.updatePost);
 
 // DELETE
-router.delete("/;postId", passport.authenticate("jwt", { session: false }), controller.post.deletePost);
+router.delete("/:postId", passport.authenticate("jwt", { session: false }), controller.post.deletePost);
 
 // Error Handling
 router.use((err, req, res, next) => {
