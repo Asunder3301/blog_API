@@ -5,7 +5,7 @@ async function insertPost(title, content, authorId) {
         data: {
             title,
             content,
-            author: { connect: authorId }
+            author: { connect: { id: authorId } }
         }
     });
 }
