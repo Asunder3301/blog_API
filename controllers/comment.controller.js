@@ -36,7 +36,7 @@ const commentPost = [
             const response = await req.context.repos.comment.insertComment(content, user.id, parseInt(postId));
             if (response.code) return res.status(500).json({ errors: [`Database Error: ${response.code}`] });
 
-            res.redirect("/");
+            return res.status(201).end();
         } catch (err) {
             return next(err);
         }
@@ -63,7 +63,7 @@ const updateComment = [
             const response = await req.context.repos.comment.updateCommentById(content, parseInt(commentId));
             if (response.code) return res.status(500).json({ errors: [`Database Error: ${response.code}`] });
 
-            res.redirect("/");
+            return res.status(201).end();
 
         } catch (err) {
             return next(err);
@@ -82,7 +82,7 @@ const deleteComment = async (req, res, next) => {
         const response = await req.context.repos.comment.deleteCommentById(parseInt(commentId));
         if (response.code) return res.status(500).json({ errors: [`Database Error: ${response.code}`] });
 
-        res.redirect("/");
+        return res.status(200).end();
     } catch (err) {
         next(err);
     }

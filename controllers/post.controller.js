@@ -57,7 +57,7 @@ const uploadPost = [
             const response = await req.context.repos.post.insertPost(title, content, user.id);
             if (response.code) return res.status(500).json({ errors: [`Database Error: ${response.code}`] });
 
-            res.redirect("/");
+            return res.status(201).end();
         } catch (err) {
             return next(err);
         }
@@ -83,7 +83,7 @@ const updatePost = [
 
             if (response.code) return res.status(500).json({ errors: [`Database Error: ${response.code}`] });
 
-            res.redirect("/");
+            return res.send(201).end();
         } catch (err) {
             return next(err);
         }
@@ -100,7 +100,7 @@ const deletePost = async (req, res, next) => {
         const response = await req.context.repos.post.deletePostById(parseInt(postId));
         if (response.code) return res.status(500).json({ errors: [`Database Error: ${response.code}`] });
 
-        res.redirect("/");
+        return res.status(200).end();
     } catch (err) {
         return next(err);
     }

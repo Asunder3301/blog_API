@@ -73,7 +73,7 @@ const signupPost = [
             const response = await req.context.repos.user.insertUser(username, hashedPassword);
 
             if (response.code === "P2002") return res.status(400).json({ errors: ["Username already exist."] });
-            res.redirect("/");
+            return res.status(201).end();
         } catch (err) {
             return next(err);
         }
