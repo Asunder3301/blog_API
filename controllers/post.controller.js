@@ -75,11 +75,11 @@ const updatePost = [
             if (!errors.isEmpty()) {
                 return res.status(400).json({ errors: errors.array() });
             }
-            const { postid } = req.params;
-            if (!postid) return res.status(400).json({ errors: ["Invalid request."] });
+            const { postId } = req.params;
+            if (!postId) return res.status(400).json({ errors: ["Invalid request."] });
 
             const { title, content } = matchedData(req);
-            const response = await req.context.repos.post.updatePostById(title, content, postid);
+            const response = await req.context.repos.post.updatePostById(title, content, parseInt(postId));
 
             if (response.code) return res.status(500).json({ errors: [`Database Error: ${response.code}`] });
 
@@ -94,10 +94,10 @@ const deletePost = async (req, res, next) => {
         const user = req.user ? req.user : null;
         if (!user || user.author === false) return res.status(403).json({ errors: ["Must be an author."] });
 
-        const { postid } = req.params;
-        if (!postid) return res.status(400).json({ errors: ["Invalid request."] });
+        const { postId } = req.params;
+        if (!postId) return res.status(400).json({ errors: ["Invalid request."] });
 
-        const response = await req.context.repos.post.deletePostById(postid);
+        const response = await req.context.repos.post.deletePostById(parseInt(postId));
         if (response.code) return res.status(500).json({ errors: [`Database Error: ${response.code}`] });
 
         res.redirect("/");

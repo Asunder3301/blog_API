@@ -33,7 +33,7 @@ const commentPost = [
 
             const { content } = matchedData(req);
 
-            const response = await req.context.repos.post.insertComment(content, parseInt(user.id), parseInt(postId));
+            const response = await req.context.repos.post.insertComment(content, user.id, parseInt(postId));
             if (response.code) return res.status(500).json({ errors: [`Database Error: ${response.code}`] });
 
             res.redirect("/");
