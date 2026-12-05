@@ -21,7 +21,7 @@ async function updateCommentById(content, commentId) {
 
 async function deleteCommentById(commentId) {
     return await prisma.comment.delete({
-        where: { id: { equals: commentId } }
+        where: { id: commentId }
     });
 }
 
