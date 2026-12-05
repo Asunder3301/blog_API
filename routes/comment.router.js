@@ -8,7 +8,7 @@ const router = express.Router();
 router.post("/:postId", passport.authenticate("jwt", { session: false }), controllers.comment.commentPost);
 
 // PUT
-router.put("/:commenId", passport.authenticate("jwt", { session: false }), controllers.comment.updateComment);
+router.put("/:commentId", passport.authenticate("jwt", { session: false }), controllers.comment.updateComment);
 
 // DELETE
 router.delete("/:commentId", passport.authenticate("jwt", { session: false }), controllers.comment.deleteComment);
