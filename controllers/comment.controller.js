@@ -33,7 +33,7 @@ const commentPost = [
 
             const { content } = matchedData(req);
 
-            const response = await req.context.repos.post.insertComment(content, user.id, postId);
+            const response = await req.context.repos.post.insertComment(content, parseInt(user.id), parseInt(postId));
             if (response.code) return res.status(500).json({ errors: [`Database Error: ${response.code}`] });
 
             res.redirect("/");
@@ -60,7 +60,7 @@ const updateComment = [
 
             const { content } = matchedData(req);
 
-            const response = await req.context.repos.comment.updateCommentById(content, commentId);
+            const response = await req.context.repos.comment.updateCommentById(content, parseInt(commentId));
             if (response.code) return res.status(500).json({ errors: [`Database Error: ${response.code}`] });
 
             res.redirect("/");
@@ -79,7 +79,7 @@ const deleteComment = async (req, res, next) => {
         const { commentId } = req.params;
         if (!commentId) return res.status(400).json({ errors: ["Invalid request."] });
 
-        const response = await req.context.repos.comment.deleteCommentById(commentId);
+        const response = await req.context.repos.comment.deleteCommentById(parseInt(commentId));
         if (response.code) return res.status(500).json({ errors: [`Database Error: ${response.code}`] });
 
         res.redirect("/");
