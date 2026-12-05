@@ -4,8 +4,8 @@ async function insertComment(content, authorId, postId) {
     return await prisma.comment.create({
         data: {
             content,
-            author: { connect: authorId },
-            postL: { connect: postId }
+            author: { connect: { id: authorId } },
+            post: { connect: { id: postId } }
         }
     });
 }
