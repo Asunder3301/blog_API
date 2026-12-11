@@ -83,7 +83,7 @@ const updatePost = [
 
             if (response.code) return res.status(500).json({ errors: [`Database Error: ${response.code}`] });
 
-            return res.send(201).end();
+            return res.status(201).end();
         } catch (err) {
             return next(err);
         }
