@@ -16,7 +16,7 @@ async function getAllPost() {
             title: true,
             date: true
         }
-    });;
+    });
 }
 
 async function getPostById(postId) {
