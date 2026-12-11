@@ -10,9 +10,8 @@ async function insertPost(title, content, authorId) {
     });
 }
 
-async function getAllPost(authorId) {
+async function getAllPost() {
     return await prisma.post.findMany({
-        where: { authorId: { equals: authorId } },
         select: {
             title: true,
             date: true
