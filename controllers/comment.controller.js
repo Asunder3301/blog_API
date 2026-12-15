@@ -44,7 +44,7 @@ const commentPost = [
 ]
 
 const updateComment = [
-    validateUpload,
+    validateUpdate,
     async (req, res, next) => {
         try {
             const user = req.user ? req.user : null;
