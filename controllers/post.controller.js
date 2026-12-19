@@ -26,7 +26,10 @@ const validateUpdate = [
 
 const allPostsGet = async (req, res, next) => {
     const posts = await req.context.repos.post.getAllPost();
+
     if (!posts) return res.status(500).json({ errors: ["Data not found."] });
+
+    if (Array.isArray(posts) && posts.length === 0) return res.status(200).json({ posts: [], message: "No posts available at this time" });
 
     return res.status(200).json({ posts });
 }
