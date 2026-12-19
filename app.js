@@ -1,6 +1,8 @@
+// Webpage link: https://blog-website.trashemail3301.workers.dev
 import "dotenv/config";
 import express from "express";
 import passport from "passport";
+import cors from "cors";
 import path, { dirname } from "node:path"
 import { fileURLToPath } from "node:url"
 import routes from "./routes/index.js";
@@ -11,6 +13,20 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = process.env["EXPRESS_PORT"];
+
+const allowedOrigins = ["https://blog-website.trashemail3301.workers.dev", "http://localhost:8080"];
+
+app.use(cors({
+    origin: function (origin, cb) {
+        if (!origin || allowedOrigins.includes(origin)) {
+            cb(null, true)
+        } else {
+            cb(new Error("Not allowed by CORS"));
+        }
+    },
+    credentials: true,
+    optionsSuccessStatus: 200
+}));
 
 app.use(passport.initialize());
 
