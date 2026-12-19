@@ -14,16 +14,11 @@ const __dirname = path.dirname(__filename);
 const app = express();
 const PORT = process.env["EXPRESS_PORT"];
 
-const allowedOrigins = ["https://blog-website.trashemail3301.workers.dev", "http://localhost:8080"];
-
 app.use(cors({
-    origin: function (origin, cb) {
-        if (!origin || allowedOrigins.includes(origin)) {
-            cb(null, true)
-        } else {
-            cb(new Error("Not allowed by CORS"));
-        }
-    },
+    origin: [
+        "https://blog-website.trashemail3301.workers.dev",
+        "http://localhost:8080"
+    ],
     credentials: true,
     optionsSuccessStatus: 200
 }));
