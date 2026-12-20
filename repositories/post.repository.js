@@ -13,6 +13,7 @@ async function insertPost(title, content, authorId) {
 async function getAllPost() {
     return await prisma.post.findMany({
         select: {
+            id: true,
             title: true,
             date: true
         }
