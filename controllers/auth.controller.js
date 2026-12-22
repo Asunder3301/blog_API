@@ -52,7 +52,12 @@ const loginPost = [
             if (err) return next(err);
             if (!user) return res.status(401).json({ errors: ["User not found."] });
 
-            const jwtToken = jwt.sign({ sub: user.id, exp: (Math.floor(Date.now() / 1000) + (60 * 60)) * 24 }, process.env["JWT_SECRET"]);
+            const jwtToken = jwt.sign({ 
+                sub: user.id,
+                exp: (Math.floor(Date.now() / 1000) + (60 * 60)) * 24,
+                username: user.username,
+                author: user.author
+            }, process.env["JWT_SECRET"]);
             return res.json({ accessToken: jwtToken, tokenType: "Bearer" });
         })(req, res, next);
     }
