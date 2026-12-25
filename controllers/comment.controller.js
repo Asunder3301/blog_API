@@ -25,7 +25,7 @@ const commentPost = [
 
             const errors = validationResult(req);
             if (!errors.isEmpty()) {
-                return res.status(400).json({ errors: errors.array });
+                return res.status(400).json({ errors: errors.array() });
             }
 
             const { postId } = req.params;
@@ -52,7 +52,7 @@ const updateComment = [
 
             const errors = validationResult(req);
             if (!errors.isEmpty) {
-                res.status(400).json({ errors: errors.array });
+                res.status(400).json({ errors: errors.array() });
             }
 
             const { commentId } = req.params;
